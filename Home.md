@@ -31,6 +31,18 @@
 
 > MVC框架选用spring mvc4，数据访问框架采用spring data jap，view框架采用jsp+taglib方式实现，同时自己定制了一个tabs管理的js插件，非专业前端，这部分看看就行，js代码肯定入不了专业同行们的法眼，但是这个操作效果我觉得比较适合后台管理使用。
 
+## 项目结构
+
+> 项目分为三个大项目，一个为foundation项目，是我自己总结的编程通用基础，比如curd操作需要用到的bean mapping，通用service，动态查询，图片访问服务等。
+
+> 另一个是project项目，是处理实际业务的工程项目。project又分为domain项目，admin项目，将来还会加一个api项目。domain项目只定义业务规则，所有接口的参数和返回值必须是简单对象或者业务对象。admin项目是后台管理项目，负责对domain项目的接口进行封装，便于web访问使用，提供整个后台的页面和应用逻辑。将来面向移动端的rest接口在api项目中提供。
+
+> 之所以做这样的项目划分，是因为后台虽然和api共享一套业务内核，但是二者的登录方式（rest 无状态），bean mapping细节都不一样（后台可以提供统一的bean mapping，提高开发效率。api需要提供精简的接口对象，节省用户流量，方便前端操作），因此拆分成两个独立的应用。另一个非常重要的内容在于，除了domain项目封装业务逻辑，admin和api都只做映射处理和处理一些应用逻辑（例如图形验证），业务逻辑和对象转换逻辑拆分，极大地提升了业务逻辑的独立性和可重用性。
+
+> 还有一个pay项目，是基于ping++的支付模块项目，还没有经过正式使用检测。ping++可以让需要开发支付的同行们睡个好觉：
+
+> [https://pingxx.com/](https://pingxx.com/)
+
 ## 系统设计
 
 > 权限：提供 Field:Operation:Object 格式的权限代码，具体参见shiro的权限格式。权限通过数据库多态分成三个子类：Field，Operate，Object，映射三种级别的权限控制。
@@ -47,8 +59,4 @@
 
 > [http://jinnianshilongnian.iteye.com/blog/2040929](http://jinnianshilongnian.iteye.com/blog/2040929)
 
-
-
-
-
-> 
+> 权限检测，交给了shiro执行，如果对shiro默认的权限检测方式不满，可以参考上方链接，关于CustomPathMatchingFilterChainResolver定义的部分。我觉得默认的方式结合访问限制排序，就可以满足需要了。
